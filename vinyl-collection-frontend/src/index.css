@@ -1,0 +1,317 @@
+body {
+  background-color: #f5f5f5;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  padding-top: 70px;
+}
+
+/* === КВАДРАТНЫЕ ОБЛОЖКИ ВИНИЛА === */
+.vinyl-card {
+  transition: transform 0.3s, box-shadow 0.3s;
+  border: none;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.vinyl-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+/* Контейнер для квадратной обложки */
+.vinyl-cover-container {
+  position: relative;
+  width: 100%;
+  padding-top: 100%; /* 1:1 Aspect Ratio для квадрата */
+  overflow: hidden;
+  background: linear-gradient(45deg, #6a11cb, #2575fc);
+}
+
+.vinyl-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.vinyl-card:hover .vinyl-cover {
+  transform: scale(1.05);
+}
+
+.genre-badge {
+  font-size: 0.75rem;
+  padding: 3px 10px;
+}
+
+.app-title {
+  color: #ffffff;
+  font-weight: 700;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+/* === КАРТОЧКИ СТАТИСТИКИ (ПРЕЖНИЙ СТИЛЬ) === */
+.stats-card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.stats-card:hover {
+  transform: translateY(-3px);
+}
+
+.stats-card h6 {
+  font-size: 0.9rem;
+  opacity: 0.9;
+  margin-bottom: 10px;
+}
+
+.stats-card h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+/* === УЛУЧШЕННЫЙ ПОИСК === */
+.search-box {
+  border-radius: 25px;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.search-box:focus-within {
+  border-color: #6a11cb;
+  box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25);
+}
+
+.search-icon {
+  border: none !important;
+  background: white !important;
+  padding: 0.5rem 1rem 0.5rem 1rem !important;
+  color: #6c757d !important;
+}
+
+.search-input {
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0.5rem 1rem 0.5rem 0.5rem !important;
+  background: transparent !important;
+}
+
+/* === ИСПРАВЛЕННЫЙ ВЫПАДАЮЩИЙ СПИСОК ЖАНРОВ === */
+.custom-genre-select {
+  border-radius: 25px !important;
+  border: 2px solid #e0e0e0 !important;
+  padding: 10px 40px 10px 15px !important;
+  font-size: 0.9rem !important;
+  background: white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23611cb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right 15px center/16px 12px !important;
+  appearance: none !important;
+  cursor: pointer !important;
+  transition: all 0.3s ease !important;
+  min-height: 44px !important;
+  max-width: 200px !important; /* Ограничиваем максимальную ширину */
+  text-overflow: ellipsis !important;
+  overflow: hidden !important;
+  white-space: nowrap !important;
+}
+
+.custom-genre-select:focus {
+  border-color: #6a11cb !important;
+  box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25) !important;
+  outline: none !important;
+}
+
+/* Стили для выпадающего списка */
+.custom-genre-select option {
+  padding: 12px 15px !important;
+  background: white !important;
+  color: #333 !important;
+  border-bottom: 1px solid #f0f0f0 !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+}
+
+.custom-genre-select option:hover {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%) !important;
+}
+
+.custom-genre-select option:checked {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  color: white !important;
+}
+
+/* Стиль для опции "Все жанры" */
+.custom-genre-select option[value=""] {
+  color: #6c757d !important;
+  font-weight: 500 !important;
+  background: #f8f9fa !important;
+  font-style: italic !important;
+}
+
+/* === КНОПКИ === */
+.square-btn {
+  border-radius: 10px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: all 0.3s ease !important;
+}
+
+.square-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+}
+
+.add-record-btn {
+  transition: all 0.3s ease !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+}
+
+.add-record-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4) !important;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+}
+
+/* === МОБИЛЬНАЯ ВЕРСИЯ === */
+@media (max-width: 768px) {
+  body {
+    padding-top: 60px;
+  }
+  
+  .app-title {
+    font-size: 1.3rem !important;
+  }
+  
+  .search-box {
+    width: 100% !important;
+    margin-bottom: 15px;
+  }
+  
+  .search-input {
+    font-size: 14px;
+  }
+  
+  .stats-card {
+    margin-bottom: 15px;
+  }
+  
+  .stats-card h2 {
+    font-size: 2rem;
+  }
+  
+  /* Специальные стили для маленьких экранов */
+  @media (max-width: 576px) {
+    .vinyl-cover-container {
+      padding-top: 100%; /* Все равно квадрат */
+    }
+    
+    .custom-genre-select {
+      max-width: 160px !important;
+      font-size: 0.85rem !important;
+      padding: 10px 35px 10px 12px !important;
+    }
+  }
+}
+
+/* Стили для Offcanvas мобильных фильтров - ИСПРАВЛЕНО */
+.filters-offcanvas {
+  background: #f8f9fa !important;
+  max-width: 90% !important; /* Ограничиваем ширину */
+}
+
+.mobile-search-input {
+  border-radius: 15px !important;
+  border: 2px solid #e0e0e0 !important;
+  padding: 12px 15px !important;
+  font-size: 16px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.mobile-search-input:focus {
+  border-color: #6a11cb !important;
+  box-shadow: 0 0 0 0.25rem rgba(106, 17, 203, 0.25) !important;
+}
+
+/* Мобильный селект жанра - ИСПРАВЛЕНО */
+.mobile-genre-select {
+  border-radius: 15px !important;
+  border: 2px solid #e0e0e0 !important;
+  padding: 12px 35px 12px 15px !important;
+  font-size: 16px !important;
+  background: white url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23611cb' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") no-repeat right 12px center/16px 12px !important;
+  appearance: none !important;
+  width: 100% !important;
+  box-sizing: border-box !important; /* Важно! */
+  max-width: 100% !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* Исправление для выпадающего списка в мобильной версии */
+.mobile-genre-select option {
+  max-width: 100% !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  font-size: 14px !important;
+}
+
+.mobile-add-btn {
+  border-radius: 15px !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  padding: 15px 20px !important;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  width: 100% !important;
+}
+
+.mobile-add-btn:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4) !important;
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%) !important;
+}
+
+/* Анимация для карточек */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.vinyl-card {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Курсор для интерактивных элементов */
+.cursor-pointer {
+  cursor: pointer;
+}
+
+/* Улучшение для контейнера Offcanvas */
+.offcanvas-body {
+  padding: 1.5rem !important;
+}
+
+/* Дополнительные улучшения для мобильных */
+@media (max-width: 576px) {
+  .offcanvas {
+    width: 85% !important;
+  }
+  
+  .offcanvas-body {
+    padding: 1rem !important;
+  }
+  
+  .form-label {
+    font-size: 0.9rem !important;
+  }
+}
